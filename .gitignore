@@ -54,3 +54,17 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Prisma generated output
+/generated/prisma
+
+# Personal study notes & summaries
+WEEK*_SUMMARY.md
+
+# Unused legacy Week 1 model (replaced by @prisma/client User type)
+src/users/user.model.ts
+
+# Windows / TypeScript cache
+Thumbs.db
+*.tsbuildinfo
+

@@ -1,5 +1,4 @@
-export class User {
-  id: number;
+export class CreateUserDto {
   name: string;
   email: string;
 }
