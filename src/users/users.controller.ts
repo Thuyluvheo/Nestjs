@@ -8,47 +8,51 @@ import {
   Param,
   ParseIntPipe,
 } from '@nestjs/common';
-import type { User } from '@prisma/client';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import type { JwtPayload } from '../common/types/jwt-payload.type';
 
+// Toàn bộ route /users được bảo vệ bởi AuthMiddleware (cần Bearer token)
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  // 1. GET /users - Lấy danh sách toàn bộ users từ PostgreSQL
+  // 1. GET /users - Danh sách users (kèm profile + số lượng posts)
   @Get()
-  getAllUsers(): Promise<User[]> {
+  getAllUsers() {
     return this.usersService.findAll();
   }
 
-  // 2. GET /users/:id - Lấy thông tin 1 user theo ID
+  // 2. GET /users/:id - Chi tiết user (kèm profile + danh sách posts)
   @Get(':id')
-  getUserById(@Param('id', ParseIntPipe) id: number): Promise<User> {
+  getUserById(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.findOne(id);
   }
 
-  // 3. POST /users - Tạo mới 1 user lưu vào PostgreSQL
+  // 3. POST /users - Tạo user (password được hash). Người dùng mới nên dùng /auth/register
   @Post()
-  createUser(@Body() createUserDto: CreateUserDto): Promise<User> {
+  createUser(@Body() createUserDto: CreateUserDto) {
     return this.usersService.create(createUserDto);
   }
 
-  // 4. PUT /users/:id - Cập nhật thông tin user trong PostgreSQL
+  // 4. PUT /users/:id - Cập nhật user (chỉ chính chủ)
   @Put(':id')
   updateUser(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateUserDto: UpdateUserDto,
-  ): Promise<User> {
-    return this.usersService.update(id, updateUserDto);
+    @CurrentUser() user: JwtPayload,
+  ) {
+    return this.usersService.update(id, updateUserDto, user.sub);
   }
 
-  // 5. DELETE /users/:id - Xóa 1 user khỏi PostgreSQL
+  // 5. DELETE /users/:id - Xóa user (chỉ chính chủ, cascade profile & posts)
   @Delete(':id')
   deleteUser(
     @Param('id', ParseIntPipe) id: number,
-  ): Promise<{ message: string; deletedUser: User }> {
-    return this.usersService.remove(id);
+    @CurrentUser() user: JwtPayload,
+  ) {
+    return this.usersService.remove(id, user.sub);
   }
 }

@@ -14,6 +14,29 @@ model User {
   id        Int      @id @default(autoincrement())
   name      String
   email     String   @unique
+  password  String // Mật khẩu đã hash bằng bcrypt (KHÔNG lưu plain text)
+  profile   Profile? // Quan hệ 1-1: user có 0 hoặc 1 profile (trường ảo, không tạo cột)
+  posts     Post[] // Quan hệ 1-n: user có nhiều post (trường ảo, không tạo cột)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Profile {
+  id     Int     @id @default(autoincrement())
+  bio    String?
+  avatar String?
+  userId Int     @unique // @unique => mỗi user chỉ có 1 profile => quan hệ 1-1
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String?
+  userId    Int // Không @unique => nhiều post chung 1 user => quan hệ 1-n
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }
