@@ -5,6 +5,7 @@ import {
   HttpCode,
   HttpStatus,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import type { JwtPayload } from '../common/types/jwt-payload.type';
@@ -12,6 +13,7 @@ import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -33,7 +35,8 @@ export class AuthController {
     return this.authService.login(dto);
   }
 
-  // GET /auth/me - cần token (được bảo vệ bởi AuthMiddleware)
+  // GET /auth/me - cần token (được bảo vệ bởi JwtAuthGuard)
+  @UseGuards(JwtAuthGuard)
   @Get('me')
   getMe(@CurrentUser() user: JwtPayload) {
     return this.usersService.findOne(user.sub);

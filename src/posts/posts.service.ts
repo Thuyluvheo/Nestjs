@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -57,9 +56,9 @@ export class PostsService {
     });
   }
 
-  // PUT /posts/:id - chỉ tác giả được sửa
-  async update(id: number, userId: number, dto: UpdatePostDto) {
-    await this.ensureOwner(id, userId);
+  // PUT /posts/:id - chỉ admin được sửa (đã kiểm tra bởi RolesGuard)
+  async update(id: number, dto: UpdatePostDto) {
+    await this.ensureExists(id);
 
     return this.prisma.post.update({
       where: { id },
@@ -71,25 +70,18 @@ export class PostsService {
     });
   }
 
-  // DELETE /posts/:id - chỉ tác giả được xóa
-  async remove(id: number, userId: number) {
-    await this.ensureOwner(id, userId);
+  // DELETE /posts/:id - chỉ admin được xóa (đã kiểm tra bởi RolesGuard)
+  async remove(id: number) {
+    await this.ensureExists(id);
     await this.prisma.post.delete({ where: { id } });
     return { message: `Đã xóa thành công post có id: ${id}` };
   }
 
-  // 404 nếu post không tồn tại, 403 nếu không phải tác giả
-  private async ensureOwner(postId: number, userId: number): Promise<void> {
-    const post = await this.prisma.post.findUnique({
-      where: { id: postId },
-      select: { userId: true },
-    });
-
-    if (!post) {
+  // 404 nếu post không tồn tại
+  private async ensureExists(postId: number): Promise<void> {
+    const count = await this.prisma.post.count({ where: { id: postId } });
+    if (count === 0) {
       throw new NotFoundException(`Không tìm thấy post với id: ${postId}`);
-    }
-    if (post.userId !== userId) {
-      throw new ForbiddenException('Bạn không phải tác giả của bài viết này');
     }
   }
 }

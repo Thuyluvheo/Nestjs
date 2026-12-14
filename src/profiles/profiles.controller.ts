@@ -7,7 +7,9 @@ import {
   ParseIntPipe,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import type { JwtPayload } from '../common/types/jwt-payload.type';
 import { CreateProfileDto } from './dto/create-profile.dto';
@@ -16,6 +18,7 @@ import { ProfilesService } from './profiles.service';
 
 // Quan hệ 1-1: mỗi user chỉ có 1 profile. userId lấy từ JWT, client không cần gửi.
 @Controller('profiles')
+@UseGuards(JwtAuthGuard)
 export class ProfilesController {
   constructor(private readonly profilesService: ProfilesService) {}
 
