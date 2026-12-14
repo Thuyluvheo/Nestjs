@@ -41,11 +41,9 @@ export class AppModule implements NestModule {
     //    /auth/register, /auth/login, GET / và GET /hello vẫn public.
     consumer
       .apply(AuthMiddleware)
-      .forRoutes(
-        UsersController,
-        ProfilesController,
-        PostsController,
-        { path: 'auth/me', method: RequestMethod.GET },
-      );
+      .forRoutes(UsersController, ProfilesController, PostsController, {
+        path: 'auth/me',
+        method: RequestMethod.GET,
+      });
   }
 }

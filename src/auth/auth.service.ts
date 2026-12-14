@@ -41,7 +41,11 @@ export class AuthService {
     }
 
     // 3. Ký JWT với payload tối thiểu (KHÔNG chứa password)
-    const payload: JwtPayload = { sub: user.id, email: user.email };
+    const payload: JwtPayload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    };
     return { access_token: await this.jwtService.signAsync(payload) };
   }
 }

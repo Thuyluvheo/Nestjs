@@ -9,12 +9,16 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-
+enum Role {
+  user
+  admin
+}
 model User {
   id        Int      @id @default(autoincrement())
   name      String
   email     String   @unique
   password  String // Mật khẩu đã hash bằng bcrypt (KHÔNG lưu plain text)
+  role      Role     @default(user) // Quyền mặc định luôn là 'user'
   profile   Profile? // Quan hệ 1-1: user có 0 hoặc 1 profile (trường ảo, không tạo cột)
   posts     Post[] // Quan hệ 1-n: user có nhiều post (trường ảo, không tạo cột)
   createdAt DateTime @default(now())
