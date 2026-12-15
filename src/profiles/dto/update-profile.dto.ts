@@ -1,4 +1,4 @@
-export class UpdateProfileDto {
-  bio?: string;
-  avatar?: string;
-}
+import { PartialType } from '@nestjs/swagger';
+import { CreateProfileDto } from './create-profile.dto';
+
+export class UpdateProfileDto extends PartialType(CreateProfileDto) {}
