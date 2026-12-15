@@ -19,8 +19,12 @@ export function validateEnv(
   if (rawPort !== undefined && rawPort !== '') {
     const parsedPort = Number(rawPort);
     if (!Number.isInteger(parsedPort) || parsedPort < 1 || parsedPort > 65535) {
+      const displayPort =
+        typeof rawPort === 'string' || typeof rawPort === 'number'
+          ? String(rawPort)
+          : JSON.stringify(rawPort);
       throw new Error(
-        `Biến môi trường PORT không hợp lệ: "${String(rawPort)}". ` +
+        `Biến môi trường PORT không hợp lệ: "${displayPort}". ` +
           'PORT phải là số nguyên từ 1 đến 65535.',
       );
     }

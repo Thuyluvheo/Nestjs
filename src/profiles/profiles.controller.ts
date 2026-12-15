@@ -35,7 +35,10 @@ export class ProfilesController {
   // GET /profiles/me - xem profile của chính mình
   @Get('me')
   @ApiOperation({ summary: 'Xem profile của chính mình' })
-  @ApiResponse({ status: 200, description: 'Thông tin profile của user hiện tại' })
+  @ApiResponse({
+    status: 200,
+    description: 'Thông tin profile của user hiện tại',
+  })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
   @ApiResponse({ status: 404, description: 'User chưa tạo profile' })
   getMyProfile(@CurrentUser() user: JwtPayload) {
@@ -45,7 +48,12 @@ export class ProfilesController {
   // GET /profiles/user/:userId - xem profile của 1 user bất kỳ
   @Get('user/:userId')
   @ApiOperation({ summary: 'Xem profile của một user theo userId' })
-  @ApiParam({ name: 'userId', type: Number, example: 1, description: 'ID của user' })
+  @ApiParam({
+    name: 'userId',
+    type: Number,
+    example: 1,
+    description: 'ID của user',
+  })
   @ApiResponse({ status: 200, description: 'Thông tin profile' })
   @ApiResponse({ status: 400, description: 'userId không hợp lệ' })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
@@ -58,7 +66,8 @@ export class ProfilesController {
   @Post()
   @ApiOperation({
     summary: 'Tạo profile cho chính mình (quan hệ 1-1)',
-    description: 'Mỗi user chỉ có tối đa 1 profile; gọi lại khi đã có sẽ trả về 409.',
+    description:
+      'Mỗi user chỉ có tối đa 1 profile; gọi lại khi đã có sẽ trả về 409.',
   })
   @ApiResponse({ status: 201, description: 'Tạo profile thành công' })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })

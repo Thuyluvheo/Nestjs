@@ -7,4 +7,4 @@ import { AuthGuard } from '@nestjs/passport';
  * - Hợp lệ => chạy JwtStrategy.validate() và gắn kết quả vào req.user.
  */
 @Injectable()
-export class JwtAuthGuard extends AuthGuard('jwt') { }
+export class JwtAuthGuard extends AuthGuard('jwt') {}

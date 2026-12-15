@@ -64,7 +64,12 @@ export class PostsController {
   @Get(':id')
   @Roles(Role.user, Role.admin)
   @ApiOperation({ summary: 'Xem chi tiết một bài viết (Role: user, admin)' })
-  @ApiParam({ name: 'id', type: Number, example: 1, description: 'ID bài viết' })
+  @ApiParam({
+    name: 'id',
+    type: Number,
+    example: 1,
+    description: 'ID bài viết',
+  })
   @ApiResponse({ status: 200, description: 'Chi tiết bài viết' })
   @ApiResponse({ status: 400, description: 'ID không phải số nguyên' })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
@@ -92,9 +97,15 @@ export class PostsController {
   @Roles(Role.admin)
   @ApiOperation({
     summary: 'Chỉnh sửa bài viết (Chỉ Role: admin)',
-    description: 'Yêu cầu tài khoản có quyền `admin`. Tài khoản `user` sẽ nhận 403 Forbidden.',
+    description:
+      'Yêu cầu tài khoản có quyền `admin`. Tài khoản `user` sẽ nhận 403 Forbidden.',
   })
-  @ApiParam({ name: 'id', type: Number, example: 1, description: 'ID bài viết' })
+  @ApiParam({
+    name: 'id',
+    type: Number,
+    example: 1,
+    description: 'ID bài viết',
+  })
   @ApiResponse({ status: 200, description: 'Cập nhật bài viết thành công' })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
   @ApiResponse({ status: 403, description: 'Thiếu quyền admin' })
@@ -111,9 +122,15 @@ export class PostsController {
   @Roles(Role.admin)
   @ApiOperation({
     summary: 'Xóa bài viết (Chỉ Role: admin)',
-    description: 'Yêu cầu tài khoản có quyền `admin`. Tài khoản `user` sẽ nhận 403 Forbidden.',
+    description:
+      'Yêu cầu tài khoản có quyền `admin`. Tài khoản `user` sẽ nhận 403 Forbidden.',
   })
-  @ApiParam({ name: 'id', type: Number, example: 1, description: 'ID bài viết' })
+  @ApiParam({
+    name: 'id',
+    type: Number,
+    example: 1,
+    description: 'ID bài viết',
+  })
   @ApiResponse({ status: 200, description: 'Xóa bài viết thành công' })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
   @ApiResponse({ status: 403, description: 'Thiếu quyền admin' })

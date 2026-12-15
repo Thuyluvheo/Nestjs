@@ -31,8 +31,6 @@ export class AppModule implements NestModule {
     // EnvCheckMiddleware kiểm tra biến môi trường quan trọng khi khởi động & trước mỗi request.
     // LoggerMiddleware ghi log mọi HTTP request.
     // Việc kiểm tra JWT từ Tuần 4 đã chuyển sang JwtAuthGuard (Passport).
-    consumer
-      .apply(EnvCheckMiddleware, LoggerMiddleware)
-      .forRoutes('{*path}');
+    consumer.apply(EnvCheckMiddleware, LoggerMiddleware).forRoutes('{*path}');
   }
 }

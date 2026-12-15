@@ -65,7 +65,8 @@ export class AuthController {
   @Get('me')
   @ApiOperation({
     summary: 'Xem thông tin người dùng hiện tại',
-    description: 'Trả về thông tin user từ JWT kèm `role`, `profile` và `posts`.',
+    description:
+      'Trả về thông tin user từ JWT kèm `role`, `profile` và `posts`.',
   })
   @ApiResponse({ status: 200, description: 'Lấy thông tin thành công' })
   @ApiResponse({ status: 401, description: 'Thiếu hoặc sai Bearer token' })

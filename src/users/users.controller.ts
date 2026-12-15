@@ -35,7 +35,10 @@ export class UsersController {
   // 1. GET /users - Danh sách users (kèm profile + số lượng posts)
   @Get()
   @ApiOperation({ summary: 'Lấy danh sách tất cả người dùng' })
-  @ApiResponse({ status: 200, description: 'Danh sách users (không bao gồm password)' })
+  @ApiResponse({
+    status: 200,
+    description: 'Danh sách users (không bao gồm password)',
+  })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
   getAllUsers() {
     return this.usersService.findAll();
@@ -44,8 +47,16 @@ export class UsersController {
   // 2. GET /users/:id - Chi tiết user (kèm profile + danh sách posts)
   @Get(':id')
   @ApiOperation({ summary: 'Lấy chi tiết người dùng theo ID' })
-  @ApiParam({ name: 'id', type: Number, example: 1, description: 'ID người dùng' })
-  @ApiResponse({ status: 200, description: 'Chi tiết user kèm profile và posts' })
+  @ApiParam({
+    name: 'id',
+    type: Number,
+    example: 1,
+    description: 'ID người dùng',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Chi tiết user kèm profile và posts',
+  })
   @ApiResponse({ status: 400, description: 'ID không phải số nguyên' })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
   @ApiResponse({ status: 404, description: 'Không tìm thấy người dùng' })
@@ -70,11 +81,19 @@ export class UsersController {
     summary: 'Cập nhật thông tin người dùng',
     description: 'Chỉ chính chủ tài khoản mới được phép cập nhật.',
   })
-  @ApiParam({ name: 'id', type: Number, example: 1, description: 'ID người dùng' })
+  @ApiParam({
+    name: 'id',
+    type: Number,
+    example: 1,
+    description: 'ID người dùng',
+  })
   @ApiResponse({ status: 200, description: 'Cập nhật thành công' })
   @ApiResponse({ status: 400, description: 'Dữ liệu không hợp lệ' })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
-  @ApiResponse({ status: 403, description: 'Không có quyền sửa tài khoản người khác' })
+  @ApiResponse({
+    status: 403,
+    description: 'Không có quyền sửa tài khoản người khác',
+  })
   @ApiResponse({ status: 404, description: 'Không tìm thấy người dùng' })
   @ApiResponse({ status: 409, description: 'Email mới bị trùng' })
   updateUser(
@@ -92,10 +111,18 @@ export class UsersController {
     description:
       'Chỉ chính chủ mới được phép xóa. Tự động cascade xóa profile và posts liên quan.',
   })
-  @ApiParam({ name: 'id', type: Number, example: 1, description: 'ID người dùng' })
+  @ApiParam({
+    name: 'id',
+    type: Number,
+    example: 1,
+    description: 'ID người dùng',
+  })
   @ApiResponse({ status: 200, description: 'Xóa thành công' })
   @ApiResponse({ status: 401, description: 'Chưa đăng nhập' })
-  @ApiResponse({ status: 403, description: 'Không có quyền xóa tài khoản người khác' })
+  @ApiResponse({
+    status: 403,
+    description: 'Không có quyền xóa tài khoản người khác',
+  })
   @ApiResponse({ status: 404, description: 'Không tìm thấy người dùng' })
   deleteUser(
     @Param('id', ParseIntPipe) id: number,

@@ -31,4 +31,4 @@ type JwtExpiresIn = NonNullable<
   providers: [AuthService, JwtStrategy],
   exports: [PassportModule],
 })
-export class AuthModule { }
+export class AuthModule {}
